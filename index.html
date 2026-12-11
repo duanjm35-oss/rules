@@ -1,0 +1,1596 @@
+
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三聲連讀小練習 - 小學三年級普通話</title>
+  <style>
+    :root {
+      --bg-blue: #9FD4F2;
+      --bg-blue-bottom: #BCE4FA;
+      --bubble-border: #2B99C8;
+      --circle-red: #E03131;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #0B253C;
+      font-family: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "PingFang HK", serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* 標準漢語拼音矢量 SVG 對齊樣式（任何裝置皆不走樣） */
+    .hp-svg {
+      display: inline-block;
+      height: 1.26em;
+      width: auto;
+      vertical-align: -0.26em;
+      overflow: visible;
+    }
+
+    /* 嚴格 16:9 課室投影舞台 */
+    .stage-16-9 {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(180deg, var(--bg-blue) 0%, var(--bg-blue-bottom) 100%);
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      container-type: size;
+    }
+
+    /* 背景柔和裝飾泡泡 */
+    .deco-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .small-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #DFF3FC 65%, #C9E9F8 100%);
+      border: 0.52cqw solid var(--bubble-border);
+      opacity: 0.88;
+      animation: floatBubble 5s ease-in-out infinite;
+    }
+
+    .small-bubble::before {
+      content: "";
+      position: absolute;
+      top: 16%;
+      left: 18%;
+      width: 30%;
+      height: 18%;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transform: rotate(-30deg);
+    }
+
+    .tiny-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(235, 250, 255, 0.82);
+    }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-1.2cqh); }
+    }
+
+    /* =========================================
+       1. 簡潔清爽版 16:9 封面頁
+       ========================================= */
+    .cover-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: linear-gradient(180deg, #98D1F1 0%, #BEE5FB 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4cqh 6cqw;
+      text-align: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .cover-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+    }
+
+    .cover-deco-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #E1F5FE 65%, #C8E9FA 100%);
+      border: 0.5cqw solid var(--bubble-border);
+      opacity: 0.82;
+      pointer-events: none;
+      animation: floatBubble 4.8s ease-in-out infinite;
+    }
+
+    .cover-deco-bubble::before {
+      content: "";
+      position: absolute;
+      top: 16%;
+      left: 18%;
+      width: 28%;
+      height: 16%;
+      background: #FFFFFF;
+      border-radius: 50%;
+      transform: rotate(-30deg);
+    }
+
+    .cover-box {
+      position: relative;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.9);
+      border: 0.5cqw solid #FFFFFF;
+      outline: 0.35cqw solid var(--bubble-border);
+      border-radius: 3cqw;
+      padding: 5cqh 6cqw;
+      box-shadow: 0 1.6cqh 3.6cqh rgba(14, 42, 71, 0.14);
+      max-width: 62cqw;
+    }
+
+    .grade-tag {
+      display: inline-block;
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: #1971C2;
+      color: #FFFFFF;
+      font-size: 1.55cqw;
+      font-weight: 800;
+      padding: 0.6cqh 2.2cqw;
+      border-radius: 999px;
+      letter-spacing: 0.12cqw;
+      margin-bottom: 2cqh;
+    }
+
+    .cover-title {
+      margin: 0 0 1.6cqh;
+      font-size: 5cqw;
+      color: #0B2545;
+      letter-spacing: 0.3cqw;
+      line-height: 1.2;
+    }
+
+    .cover-sub {
+      margin: 0 0 3.6cqh;
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+      font-size: 1.85cqw;
+      font-weight: 700;
+      color: #2B4C7E;
+    }
+
+    .start-btn {
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+      font-size: 2.5cqw;
+      font-weight: 900;
+      letter-spacing: 0.18cqw;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #FF922B 0%, #F76707 100%);
+      border: 0.35cqw solid #FFFFFF;
+      border-radius: 999px;
+      padding: 1.5cqh 4.8cqw;
+      cursor: pointer;
+      box-shadow: 0 0.8cqh 0 #C94800, 0 1.4cqh 2.6cqh rgba(247, 103, 7, 0.35);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .start-btn:hover {
+      filter: brightness(1.06);
+      transform: scale(1.05);
+    }
+
+    .start-btn:active {
+      transform: translateY(0.4cqh);
+      box-shadow: 0 0.3cqh 0 #C94800;
+    }
+
+    .cover-cat {
+      position: absolute;
+      left: 4.5cqw;
+      bottom: 6cqh;
+      width: 14cqw;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 0.8cqh 1.2cqh rgba(0, 0, 0, 0.1));
+      animation: floatBubble 3.8s ease-in-out infinite;
+    }
+
+    .cover-fish {
+      position: absolute;
+      right: 4.5cqw;
+      bottom: 7cqh;
+      width: 15cqw;
+      z-index: 4;
+      pointer-events: none;
+      animation: swim 4.4s ease-in-out infinite;
+    }
+
+    /* =========================================
+       2. 練習主畫面（頂部、6 個泡泡、底部魚群）
+       ========================================= */
+    header {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      padding: 1.8cqh 3cqw 0.5cqh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5cqw;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 1.4cqw;
+    }
+
+    .cat-svg {
+      width: 7.4cqw;
+      height: 7.4cqw;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0.4cqh 0.6cqh rgba(0,0,0,0.08));
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.7cqw;
+      line-height: 1.25;
+      letter-spacing: 0.25cqw;
+      color: #111827;
+      text-shadow: 0 0.2cqh 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8cqw;
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+    }
+
+    .score-pill {
+      background: rgba(255, 255, 255, 0.9);
+      border: 0.24cqw solid var(--bubble-border);
+      border-radius: 999px;
+      padding: 0.7cqh 1.5cqw;
+      font-size: 1.35cqw;
+      font-weight: bold;
+      color: #0E2A47;
+    }
+
+    .score-pill span {
+      color: #E03131;
+      font-size: 1.6cqw;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 1.25cqw;
+      font-weight: bold;
+      padding: 0.8cqh 1.4cqw;
+      border-radius: 999px;
+      border: 0.24cqw solid var(--bubble-border);
+      background: #FFFFFF;
+      color: #0E2A47;
+      cursor: pointer;
+      box-shadow: 0 0.4cqh 0 rgba(43, 153, 200, 0.35);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .btn:hover {
+      background: #F0FAFF;
+      transform: translateY(-0.2cqh);
+    }
+
+    .btn.active {
+      background: #1C7ED6;
+      border-color: #1864AB;
+      color: #FFFFFF;
+    }
+
+    main {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      padding: 0 3.5cqw;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .bubble-ocean {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6cqh 2.2cqw;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .bubble-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: gentleBob 4.2s ease-in-out infinite;
+    }
+
+    .bubble-item:nth-child(1) { transform: translateY(1.2cqh); animation-delay: 0s; }
+    .bubble-item:nth-child(2) { transform: translateY(-1.4cqh); animation-delay: -1.4s; }
+    .bubble-item:nth-child(3) { transform: translateY(-0.4cqh); animation-delay: -2.6s; }
+    .bubble-item:nth-child(4) { transform: translateY(0.8cqh); animation-delay: -0.8s; }
+    .bubble-item:nth-child(5) { transform: translateY(-0.8cqh); animation-delay: -2.0s; }
+    .bubble-item:nth-child(6) { transform: translateY(1cqh); animation-delay: -3.2s; }
+
+    @keyframes gentleBob {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -0.8cqh; }
+    }
+
+    .word-bubble {
+      position: relative;
+      width: 16cqw;
+      height: 16cqw;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #E3F5FC 62%, #CDEBF9 100%);
+      border: 0.78cqw solid var(--bubble-border);
+      box-shadow:
+        inset -0.8cqw -0.8cqw 1.6cqw rgba(43, 153, 200, 0.16),
+        0 0.8cqh 1.8cqh rgba(15, 30, 46, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+      padding: 0.8cqw;
+      text-align: center;
+    }
+
+    .word-bubble::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 13%;
+      width: 26%;
+      height: 12%;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      transform: rotate(-34deg);
+      pointer-events: none;
+    }
+
+    .word-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: 11%;
+      right: 13%;
+      width: 20%;
+      height: 8%;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 50%;
+      transform: rotate(-36deg);
+      pointer-events: none;
+    }
+
+    .word-bubble:hover {
+      transform: scale(1.06);
+    }
+
+    .word-bubble.cheer-pop {
+      animation: cheerPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes cheerPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    .word-label {
+      font-size: 4.1cqw;
+      font-weight: 700;
+      letter-spacing: 0.3cqw;
+      padding-left: 0.3cqw;
+      color: #0B192C;
+      line-height: 1.1;
+      z-index: 2;
+    }
+
+    .pinyin-label {
+      margin-top: 0.45cqh;
+      font-size: 1.48cqw;
+      color: #0E4D64;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0.22cqh 0.95cqw;
+      border-radius: 999px;
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    body.show-pinyin .pinyin-label,
+    .word-bubble.revealed .pinyin-label {
+      display: inline-flex;
+    }
+
+    .note-badge {
+      margin-top: 0.4cqh;
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+      font-size: 1.12cqw;
+      font-weight: bold;
+      padding: 0.22cqh 0.9cqw;
+      border-radius: 999px;
+      z-index: 2;
+      display: none;
+      align-items: center;
+      gap: 0.35cqw;
+    }
+
+    .word-bubble.correct .note-badge {
+      display: inline-flex;
+      background: #D3F9D8;
+      color: #1B6E32;
+    }
+
+    .word-bubble.wrong .note-badge {
+      display: inline-flex;
+      background: #FFE8CC;
+      color: #9C4221;
+    }
+
+    .circle-svg {
+      position: absolute;
+      inset: -6%;
+      width: 112%;
+      height: 112%;
+      pointer-events: none;
+      z-index: 4;
+      display: none;
+    }
+
+    .word-bubble.correct .circle-svg {
+      display: block;
+    }
+
+    .circle-svg circle {
+      fill: none;
+      stroke: var(--circle-red);
+      stroke-width: 9;
+      stroke-linecap: round;
+      stroke-dasharray: 820;
+      stroke-dashoffset: 820;
+      animation: drawRing 0.45s ease forwards;
+    }
+
+    @keyframes drawRing {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .word-bubble.shake {
+      animation: shakeBubble 0.42s ease;
+      border-color: #F76707;
+    }
+
+    @keyframes shakeBubble {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-0.9cqw); }
+      40% { transform: translateX(0.9cqw); }
+      60% { transform: translateX(-0.6cqw); }
+      80% { transform: translateX(0.6cqw); }
+    }
+
+    .speak-btn {
+      margin-top: 0.6cqh;
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+      font-size: 1.05cqw;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.9);
+      border: 0.18cqw solid var(--bubble-border);
+      color: #0E2A47;
+      border-radius: 999px;
+      padding: 0.3cqh 1.1cqw;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .speak-btn:hover {
+      transform: scale(1.07);
+      background: #FFFFFF;
+    }
+
+    /* 提示訊息列 */
+    .feedback-bar {
+      position: relative;
+      z-index: 5;
+      width: 82%;
+      margin: 1cqh auto 0;
+      padding: 1cqh 2cqw;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 0.25cqw solid #5BB4DC;
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+      font-size: 1.45cqw;
+      font-weight: bold;
+      text-align: center;
+      color: #0E2A47;
+      box-shadow: 0 0.4cqh 1.2cqh rgba(0, 0, 0, 0.06);
+    }
+
+    .feedback-bar.good {
+      background: #EBFBEE;
+      border-color: #2F9E44;
+      color: #1B5E20;
+    }
+
+    .feedback-bar.oops {
+      background: #FFF4E6;
+      border-color: #F76707;
+      color: #9C3600;
+    }
+
+    /* 底部三條小魚 */
+    footer.ocean-fishes {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 11cqh;
+      padding: 0 3.2cqw 0.8cqh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .fish {
+      animation: swim 5s ease-in-out infinite;
+    }
+
+    .fish-1 { width: 10.5cqw; animation-delay: 0s; }
+    .fish-2 { width: 12cqw; animation-delay: -1.8s; }
+    .fish-3 { width: 7.8cqw; margin-bottom: 2cqh; animation-delay: -3.3s; }
+
+    @keyframes swim {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(0.8cqw) translateY(-0.6cqh); }
+    }
+
+    /* =========================================
+       3. 每題答對：星星粒子 ＋ 鼓勵橫幅
+       ========================================= */
+    .burst-star {
+      position: absolute;
+      font-size: 2.2cqw;
+      pointer-events: none;
+      z-index: 36;
+      animation: starFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes starFly {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .praise-toast {
+      position: absolute;
+      top: 15cqh;
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      z-index: 26;
+      background: linear-gradient(135deg, #FFF9DB 0%, #FFE066 100%);
+      border: 0.32cqw solid #F59F00;
+      color: #663C00;
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+      font-size: 2.05cqw;
+      font-weight: 900;
+      padding: 1.2cqh 3cqw;
+      border-radius: 999px;
+      box-shadow: 0 1cqh 2.6cqh rgba(245, 159, 0, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    .praise-toast.show {
+      animation: praisePop 1.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes praisePop {
+      0% { opacity: 0; transform: translateX(-50%) translateY(2cqh) scale(0.65); }
+      18% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.06); }
+      30% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+      82% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-2cqh) scale(0.92); }
+    }
+
+    /* =========================================
+       4. 全部答對：彩帶慶祝動畫 ＋ 鼓勵獎章視窗
+       ========================================= */
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 38;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -4cqh;
+      width: 1.1cqw;
+      height: 2.2cqh;
+      border-radius: 0.25cqw;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(108cqh) rotate(720deg);
+        opacity: 0.85;
+      }
+    }
+
+    .victory-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      background: rgba(11, 37, 69, 0.48);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .victory-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .victory-modal {
+      background: #FFFFFF;
+      border: 0.5cqw solid #FFD43B;
+      border-radius: 3cqw;
+      padding: 3.8cqh 4.5cqw;
+      max-width: 68cqw;
+      text-align: center;
+      box-shadow: 0 2cqh 5cqh rgba(0, 0, 0, 0.3);
+      transform: scale(0.85);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-family: "PingFang HK", "Microsoft JhengHei", sans-serif;
+    }
+
+    .victory-overlay.visible .victory-modal {
+      transform: scale(1);
+    }
+
+    .stars-row {
+      font-size: 4.5cqw;
+      margin-bottom: 0.6cqh;
+      display: flex;
+      justify-content: center;
+      gap: 1.2cqw;
+    }
+
+    .stars-row span {
+      display: inline-block;
+      animation: starBounce 1.2s ease-in-out infinite;
+    }
+
+    .stars-row span:nth-child(2) {
+      animation-delay: 0.18s;
+      font-size: 5.2cqw;
+    }
+
+    .stars-row span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    @keyframes starBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-1cqh) scale(1.14); }
+    }
+
+    .victory-title {
+      margin: 0.5cqh 0 1cqh;
+      font-family: "DFKai-SB", "BiauKai", "標楷體", serif;
+      font-size: 3.6cqw;
+      color: #D9480F;
+      font-weight: 900;
+    }
+
+    .victory-desc {
+      margin: 0 0 2.2cqh;
+      font-size: 1.7cqw;
+      font-weight: bold;
+      color: #1E3A5F;
+      line-height: 1.5;
+    }
+
+    .summary-words {
+      display: flex;
+      justify-content: center;
+      gap: 1.4cqw;
+      margin-bottom: 2.8cqh;
+      flex-wrap: wrap;
+    }
+
+    .summary-chip {
+      background: #EBFBEE;
+      border: 0.25cqw solid #2F9E44;
+      border-radius: 1.4cqw;
+      padding: 1cqh 1.8cqw;
+    }
+
+    .summary-chip .w {
+      font-family: "DFKai-SB", "BiauKai", "標楷體", serif;
+      font-size: 2.5cqw;
+      font-weight: bold;
+      color: #1B5E20;
+    }
+
+    .summary-chip .p {
+      font-size: 1.42cqw;
+      font-weight: bold;
+      color: #2B8A3E;
+      margin-top: 0.4cqh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4cqw;
+    }
+
+    .victory-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1.5cqw;
+    }
+
+    .v-btn {
+      font-family: inherit;
+      font-size: 1.55cqw;
+      font-weight: 800;
+      padding: 1.2cqh 2.4cqw;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s;
+    }
+
+    .v-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .v-btn.primary {
+      background: linear-gradient(180deg, #FF922B 0%, #F76707 100%);
+      color: #FFFFFF;
+      box-shadow: 0 0.5cqh 0 #C94800;
+    }
+
+    .v-btn.secondary {
+      background: #E7F5FF;
+      color: #1864AB;
+      border: 0.22cqw solid #339AF0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 16:9 標準比例互動舞台 -->
+  <div class="stage-16-9" id="stageRoot">
+
+    <!-- 1. 簡潔清爽 16:9 封面頁 -->
+    <section class="cover-screen" id="coverScreen">
+      <!-- 柔和背景裝飾泡泡 -->
+      <div class="cover-deco-bubble" style="width:7cqw; height:7cqw; top:11%; left:11%;"></div>
+      <div class="cover-deco-bubble" style="width:4.4cqw; height:4.4cqw; top:24%; left:20%; animation-delay:-1.5s;"></div>
+      <div class="cover-deco-bubble" style="width:8cqw; height:8cqw; top:13%; right:11%; animation-delay:-0.9s;"></div>
+      <div class="cover-deco-bubble" style="width:4.8cqw; height:4.8cqw; top:30%; right:21%; animation-delay:-2.3s;"></div>
+
+      <!-- 左下角原圖風格小灰貓 -->
+      <svg class="cover-cat" viewBox="0 0 120 120" aria-hidden="true">
+        <polygon points="16,90 104,90 112,114 8,114" fill="#DDA6B2" stroke="#9C6B76" stroke-width="3.5"/>
+        <rect x="52" y="93" width="26" height="17" rx="2" transform="rotate(10 65 101)" fill="#FFFFFF" stroke="#9C6B76" stroke-width="2"/>
+        <line x1="57" y1="99" x2="72" y2="101" stroke="#6C757D" stroke-width="2.5"/>
+        <line x1="56" y1="104" x2="70" y2="106" stroke="#6C757D" stroke-width="2.5"/>
+        <path d="M35,90 C35,66 85,66 85,90 Z" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5"/>
+        <path d="M82,78 C96,65 104,55 96,48 C91,44 84,56 78,68" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="32,42 26,16 50,28" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="34,38 30,22 45,29" fill="#F1F3F5"/>
+        <polygon points="88,42 94,16 70,28" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="86,38 90,22 75,29" fill="#F1F3F5"/>
+        <ellipse cx="60" cy="50" rx="32" ry="26" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5"/>
+        <line x1="53" y1="26" x2="53" y2="33" stroke="#5C646D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="60" y1="25" x2="60" y2="34" stroke="#5C646D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="67" y1="26" x2="67" y2="33" stroke="#5C646D" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="46" cy="49" r="4" fill="#343A40"/>
+        <circle cx="74" cy="49" r="4" fill="#343A40"/>
+        <ellipse cx="60" cy="56" rx="6" ry="5" fill="#FF758F" stroke="#5C646D" stroke-width="2"/>
+        <rect x="40" y="68" width="9" height="26" rx="4" transform="rotate(-24 44 80)" fill="#22B8CF" stroke="#0B7285" stroke-width="2.5"/>
+        <circle cx="38" cy="79" r="7" fill="#9BA4AE" stroke="#5C646D" stroke-width="3"/>
+      </svg>
+
+      <!-- 右下角原圖風格小丑魚 -->
+      <svg class="cover-fish" viewBox="0 0 200 120" aria-hidden="true">
+        <path d="M65,28 Q100,4 138,32" fill="#FB923C" stroke="#431407" stroke-width="3.5"/>
+        <polygon points="150,64 188,42 186,88" fill="#F97316" stroke="#431407" stroke-width="3.5" stroke-linejoin="round"/>
+        <ellipse cx="95" cy="62" rx="62" ry="36" fill="#FB923C" stroke="#431407" stroke-width="3.5"/>
+        <path d="M74,27 Q64,62 74,97" stroke="#FFFFFF" stroke-width="14" fill="none"/>
+        <path d="M67,28 Q57,62 67,96" stroke="#431407" stroke-width="3.5" fill="none"/>
+        <path d="M81,27 Q71,62 81,97" stroke="#431407" stroke-width="3.5" fill="none"/>
+        <path d="M114,29 Q106,62 114,95" stroke="#FFFFFF" stroke-width="13" fill="none"/>
+        <path d="M107,28 Q99,62 107,96" stroke="#431407" stroke-width="3.5" fill="none"/>
+        <path d="M121,30 Q113,62 121,94" stroke="#431407" stroke-width="3.5" fill="none"/>
+        <ellipse cx="92" cy="78" rx="16" ry="10" transform="rotate(25 92 78)" fill="#F97316" stroke="#431407" stroke-width="3"/>
+        <circle cx="50" cy="58" r="10" fill="#FFFFFF" stroke="#431407" stroke-width="3"/>
+        <circle cx="48" cy="58" r="5.5" fill="#1C1917"/>
+        <circle cx="46" cy="55" r="2" fill="#FFFFFF"/>
+      </svg>
+
+      <!-- 簡潔中央標題卡 -->
+      <div class="cover-box">
+        <div class="grade-tag">小學三年級普通話</div>
+        <h2 class="cover-title">三聲連讀小練習</h2>
+        <p class="cover-sub">請找出屬於「三聲連讀」的詞語並圈出來</p>
+        <button class="start-btn" id="btnStartGame" type="button">▶ 開始練習</button>
+      </div>
+    </section>
+
+    <!-- 背景裝飾小泡泡（練習畫面） -->
+    <div class="deco-layer" aria-hidden="true">
+      <div class="small-bubble" style="width:5cqw; height:5cqw; top:7%; left:55%;"></div>
+      <div class="small-bubble" style="width:5.6cqw; height:5.6cqw; top:48%; left:34%; animation-delay:-1.5s;"></div>
+      <div class="small-bubble" style="width:4.8cqw; height:4.8cqw; top:36%; left:79%; animation-delay:-2.8s;"></div>
+      <div class="tiny-dot" style="width:1.2cqw; height:1.2cqw; bottom:24%; left:23%;"></div>
+      <div class="tiny-dot" style="width:0.8cqw; height:0.8cqw; bottom:28%; left:24.5%;"></div>
+      <div class="tiny-dot" style="width:0.7cqw; height:0.7cqw; bottom:21%; left:22.2%;"></div>
+    </div>
+
+    <!-- 每題答對浮動鼓勵橫幅 -->
+    <div class="praise-toast" id="praiseToast">🌟 太棒了！好眼力！</div>
+
+    <!-- 2. 頂部標題與工具列 -->
+    <header>
+      <div class="title-group">
+        <svg class="cat-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <polygon points="16,90 104,90 112,114 8,114" fill="#DDA6B2" stroke="#9C6B76" stroke-width="3.5"/>
+          <rect x="52" y="93" width="26" height="17" rx="2" transform="rotate(10 65 101)" fill="#FFFFFF" stroke="#9C6B76" stroke-width="2"/>
+          <line x1="57" y1="99" x2="72" y2="101" stroke="#6C757D" stroke-width="2.5"/>
+          <line x1="56" y1="104" x2="70" y2="106" stroke="#6C757D" stroke-width="2.5"/>
+          <path d="M35,90 C35,66 85,66 85,90 Z" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5"/>
+          <path d="M82,78 C96,65 104,55 96,48 C91,44 84,56 78,68" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="32,42 26,16 50,28" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="34,38 30,22 45,29" fill="#F1F3F5"/>
+          <polygon points="88,42 94,16 70,28" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="86,38 90,22 75,29" fill="#F1F3F5"/>
+          <ellipse cx="60" cy="50" rx="32" ry="26" fill="#9BA4AE" stroke="#5C646D" stroke-width="3.5"/>
+          <line x1="53" y1="26" x2="53" y2="33" stroke="#5C646D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="60" y1="25" x2="60" y2="34" stroke="#5C646D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="67" y1="26" x2="67" y2="33" stroke="#5C646D" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="46" cy="49" r="4" fill="#343A40"/>
+          <circle cx="74" cy="49" r="4" fill="#343A40"/>
+          <ellipse cx="60" cy="56" rx="6" ry="5" fill="#FF758F" stroke="#5C646D" stroke-width="2"/>
+          <rect x="40" y="68" width="9" height="26" rx="4" transform="rotate(-24 44 80)" fill="#22B8CF" stroke="#0B7285" stroke-width="2.5"/>
+          <circle cx="38" cy="79" r="7" fill="#9BA4AE" stroke="#5C646D" stroke-width="3"/>
+        </svg>
+
+        <h1>請將三聲連讀<br>的詞語圈出來</h1>
+      </div>
+
+      <div class="controls">
+        <div class="score-pill">已圈出：<span id="foundCount">0</span> / 3</div>
+        <button class="btn" id="btnPinyin" type="button">🔤 顯示拼音</button>
+        <button class="btn" id="btnShuffle" type="button">🔀 打亂順序</button>
+        <button class="btn" id="btnReset" type="button">🔄 重做</button>
+        <button class="btn" id="btnCover" type="button">🏠 封面</button>
+      </div>
+    </header>
+
+    <!-- 6 個詞語泡泡區 -->
+    <main>
+      <div class="bubble-ocean" id="bubbleStage"></div>
+      <div class="feedback-bar" id="feedbackBar"></div>
+    </main>
+
+    <!-- 底部三條熱帶小魚 -->
+    <footer class="ocean-fishes" aria-hidden="true">
+      <svg class="fish fish-1" viewBox="0 0 180 120">
+        <polygon points="36,60 6,36 6,84" fill="#FDBA74" stroke="#EA580C" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M55,30 Q90,6 125,30" fill="#FB923C" stroke="#EA580C" stroke-width="3"/>
+        <path d="M60,92 Q90,112 120,90" fill="#FB923C" stroke="#EA580C" stroke-width="3"/>
+        <ellipse cx="95" cy="60" rx="60" ry="38" fill="#F97316" stroke="#C2410C" stroke-width="3.5"/>
+        <path d="M68,26 Q62,60 68,94" stroke="#EF4444" stroke-width="12" fill="none"/>
+        <path d="M98,22 Q92,60 98,98" stroke="#FDBA74" stroke-width="11" fill="none"/>
+        <path d="M122,28 Q118,60 122,92" stroke="#EF4444" stroke-width="10" fill="none"/>
+        <polygon points="86,60 62,45 62,75" fill="#FED7AA" stroke="#EA580C" stroke-width="2.5"/>
+        <circle cx="134" cy="54" r="9" fill="#FFFFFF" stroke="#7C2D12" stroke-width="2.5"/>
+        <circle cx="136" cy="55" r="4.5" fill="#292524"/>
+        <ellipse cx="155" cy="64" rx="5" ry="6" fill="#9A3412"/>
+      </svg>
+
+      <svg class="fish fish-2" viewBox="0 0 200 120">
+        <path d="M65,28 Q100,4 138,32" fill="#FB923C" stroke="#431407" stroke-width="3.5"/>
+        <polygon points="150,64 188,42 186,88" fill="#F97316" stroke="#431407" stroke-width="3.5" stroke-linejoin="round"/>
+        <ellipse cx="95" cy="62" rx="62" ry="36" fill="#FB923C" stroke="#431407" stroke-width="3.5"/>
+        <path d="M74,27 Q64,62 74,97" stroke="#FFFFFF" stroke-width="14" fill="none"/>
+        <path d="M67,28 Q57,62 67,96" stroke="#431407" stroke-width="3.5" fill="none"/>
+        <path d="M81,27 Q71,62 81,97" stroke="#431407" stroke-width="3.5" fill="none"/>
+        <path d="M114,29 Q106,62 114,95" stroke="#FFFFFF" stroke-width="13" fill="none"/>
+        <path d="M107,28 Q99,62 107,96" stroke="#431407" stroke-width="3.5" fill="none"/>
+        <path d="M121,30 Q113,62 121,94" stroke="#431407" stroke-width="3.5" fill="none"/>
+        <ellipse cx="92" cy="78" rx="16" ry="10" transform="rotate(25 92 78)" fill="#F97316" stroke="#431407" stroke-width="3"/>
+        <circle cx="50" cy="58" r="10" fill="#FFFFFF" stroke="#431407" stroke-width="3"/>
+        <circle cx="48" cy="58" r="5.5" fill="#1C1917"/>
+        <circle cx="46" cy="55" r="2" fill="#FFFFFF"/>
+      </svg>
+
+      <svg class="fish fish-3" viewBox="0 0 160 100">
+        <polygon points="122,54 152,38 148,74" fill="#FB923C" stroke="#431407" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="76" cy="52" rx="48" ry="28" fill="#FDBA74" stroke="#431407" stroke-width="3"/>
+        <path d="M60,25 Q52,52 60,79" stroke="#FFFFFF" stroke-width="11" fill="none"/>
+        <path d="M92,27 Q86,52 92,77" stroke="#FFFFFF" stroke-width="10" fill="none"/>
+        <circle cx="42" cy="48" r="8" fill="#FFFFFF" stroke="#431407" stroke-width="2.5"/>
+        <circle cx="40" cy="48" r="4.5" fill="#1C1917"/>
+      </svg>
+    </footer>
+
+    <!-- 3. 滿版彩帶動畫層 -->
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+    <!-- 4. 全部答對慶祝與鼓勵彈窗 -->
+    <div class="victory-overlay" id="victoryOverlay">
+      <div class="victory-modal">
+        <div class="stars-row" aria-hidden="true">
+          <span>⭐</span><span>🏆</span><span>⭐</span>
+        </div>
+        <h3 class="victory-title">🎉 太厲害了！三聲連讀小達人！</h3>
+        <p class="victory-desc" id="victoryPraiseText">
+          你做得非常出色，把 3 個三聲連讀的詞語全部準確圈出來啦！<br>
+          我們一起大聲讀一讀這三個詞語吧：
+        </p>
+        <div class="summary-words" id="summaryWords"></div>
+        <div class="victory-actions">
+          <button class="v-btn secondary" id="btnReviewBoard" type="button">👀 看回題目畫面</button>
+          <button class="v-btn primary" id="btnPlayAgain" type="button">🔄 再玩一次</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ================================================================
+       標準漢語拼音矢量字形引擎（100% 單層 ɑ、單層 ɡ、去點直身 i、直豎 l）
+       完全獨立於系統字體，杜絕任何英文字母雙層 a / g 錯誤顯示
+       ================================================================ */
+    function hpSVG(pinyinStr) {
+      const nfd = Array.from(pinyinStr.normalize("NFD"));
+      const tokens = [];
+
+      for (const ch of nfd) {
+        if (ch === "\u0304") {
+          if (tokens.length) tokens[tokens.length - 1].tone = 1;
+        } else if (ch === "\u0301") {
+          if (tokens.length) tokens[tokens.length - 1].tone = 2;
+        } else if (ch === "\u030C") {
+          if (tokens.length) tokens[tokens.length - 1].tone = 3;
+        } else if (ch === "\u0300") {
+          if (tokens.length) tokens[tokens.length - 1].tone = 4;
+        } else if (ch === "\u0308") {
+          if (tokens.length && tokens[tokens.length - 1].ch === "u") {
+            tokens[tokens.length - 1].ch = "ü";
+          }
+        } else if (ch === "ˉ" || ch === "¯") {
+          tokens.push({ ch: "_tone", tone: 1 });
+        } else if (ch === "ˊ" || ch === "´") {
+          tokens.push({ ch: "_tone", tone: 2 });
+        } else if (ch === "ˇ") {
+          tokens.push({ ch: "_tone", tone: 3 });
+        } else if (ch === "ˋ" || ch === "`") {
+          tokens.push({ ch: "_tone", tone: 4 });
+        } else if (ch === " ") {
+          tokens.push({ ch: " ", tone: 0 });
+        } else {
+          let base = ch.toLowerCase();
+          if (base === "ɑ") base = "a";
+          if (base === "ɡ") base = "g";
+          tokens.push({ ch: base, tone: 0 });
+        }
+      }
+
+      const sw = 8.0;
+      const gap = 3.6;
+      let cursorX = 3;
+      let shapes = "";
+
+      function drawToneMark(cx, tone, yShift = 0) {
+        if (!tone) return "";
+        const y1 = 10 + yShift;
+        const y2 = 23.5 + yShift;
+        const ym = 17 + yShift;
+        if (tone === 1) {
+          return `<path d="M ${cx - 10.5} ${ym} L ${cx + 10.5} ${ym}" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" fill="none"/>`;
+        }
+        if (tone === 2) {
+          return `<path d="M ${cx - 9.5} ${y2} L ${cx + 9.5} ${y1}" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" fill="none"/>`;
+        }
+        if (tone === 3) {
+          return `<path d="M ${cx - 10} ${y1 + 0.5} L ${cx} ${y2} L ${cx + 10} ${y1 + 0.5}" stroke="currentColor" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+        }
+        if (tone === 4) {
+          return `<path d="M ${cx - 9.5} ${y1} L ${cx + 9.5} ${y2}" stroke="currentColor" stroke-width="7.2" stroke-linecap="round" fill="none"/>`;
+        }
+        return "";
+      }
+
+      tokens.forEach((tk, idx) => {
+        const { ch, tone } = tk;
+        if (ch === " ") {
+          cursorX += 19;
+          return;
+        }
+
+        let w = 34;
+        let tcx = 17;
+        let g = "";
+
+        switch (ch) {
+          case "_tone":
+            w = 24;
+            tcx = 12;
+            g = drawToneMark(tcx, tone, 26);
+            break;
+
+          case "a": // 標準單層 ɑ（圓肚＋右側直豎，絕無雙層彎鉤）
+            w = 37;
+            tcx = 18.5;
+            g = `<ellipse cx="18.2" cy="55" rx="13.3" ry="19" stroke="currentColor" stroke-width="${sw}" fill="none"/>` +
+                `<path d="M 31.5 36 L 31.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "g": // 標準單層 ɡ（圓肚＋右側下延彎鉤，絕無雙圈）
+            w = 37;
+            tcx = 18.5;
+            g = `<ellipse cx="18.2" cy="55" rx="13.3" ry="19" stroke="currentColor" stroke-width="${sw}" fill="none"/>` +
+                `<path d="M 31.5 36 L 31.5 81 C 31.5 92, 24.5 96.5, 16.2 96.5 C 11.2 96.5, 7.8 94.2, 6.2 91" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "o":
+            w = 36;
+            tcx = 18;
+            g = `<ellipse cx="18" cy="55" rx="13.5" ry="19" stroke="currentColor" stroke-width="${sw}" fill="none"/>`;
+            break;
+
+          case "e":
+            w = 35;
+            tcx = 17.5;
+            g = `<path d="M 5.2 54 L 30 54 C 30 42.5, 24.6 36, 17.6 36 C 10.2 36, 5 43.8, 5 55 C 5 66.4, 10.5 74, 18.5 74 C 23.5 74, 27.2 71.5, 29.2 68" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+            break;
+
+          case "i": // 直身無襯線 i，標聲調時自動去點
+            if (tone > 0) {
+              w = 21;
+              tcx = 10.5;
+              g = `<path d="M 10.5 36 L 10.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            } else {
+              w = 13;
+              tcx = 6.5;
+              g = `<path d="M 6.5 36 L 6.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` +
+                  `<circle cx="6.5" cy="21" r="4.6" fill="currentColor"/>`;
+            }
+            break;
+
+          case "u": // 漢語拼音標準 u（帶右側直豎收筆）
+            w = 35;
+            tcx = 17.5;
+            g = `<path d="M 6 36 L 6 58 C 6 68, 11.2 74, 18 74 C 24.5 74, 29.5 68, 29.5 58" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` +
+                `<path d="M 29.5 36 L 29.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "ü":
+            w = 35;
+            tcx = 17.5;
+            g = `<path d="M 6 36 L 6 58 C 6 68, 11.2 74, 18 74 C 24.5 74, 29.5 68, 29.5 58" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` +
+                `<path d="M 29.5 36 L 29.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` +
+                `<circle cx="12" cy="25" r="3.8" fill="currentColor"/>` +
+                `<circle cx="23.5" cy="25" r="3.8" fill="currentColor"/>`;
+            break;
+
+          case "b":
+            w = 36;
+            g = `<path d="M 5.5 13 L 5.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` +
+                `<ellipse cx="18.2" cy="55" rx="12.7" ry="19" stroke="currentColor" stroke-width="${sw}" fill="none"/>`;
+            break;
+
+          case "p":
+            w = 36;
+            g = `<path d="M 5.5 36 L 5.5 96" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` +
+                `<ellipse cx="18.2" cy="55" rx="12.7" ry="19" stroke="currentColor" stroke-width="${sw}" fill="none"/>`;
+            break;
+
+          case "m":
+            w = 50;
+            g = `<path d="M 5.5 36 L 5.5 74 M 5.5 49 C 5.5 40, 10.2 36, 16 36 C 21.5 36, 25 40.5, 25 49 L 25 74 M 25 49 C 25 40, 29.8 36, 35.5 36 C 41 36, 44.5 40.5, 44.5 49 L 44.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "f":
+            w = 25;
+            g = `<path d="M 22 14 C 15.5 13, 12 17, 12 24 L 12 74 M 5 37 L 21 37" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "d":
+            w = 36;
+            g = `<ellipse cx="17.8" cy="55" rx="12.7" ry="19" stroke="currentColor" stroke-width="${sw}" fill="none"/>` +
+                `<path d="M 30.5 13 L 30.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "t":
+            w = 25;
+            g = `<path d="M 12 19 L 12 65 C 12 71.5, 15.5 74, 21 74 M 4.5 37 L 21.5 37" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "n":
+            w = 35;
+            g = `<path d="M 6 36 L 6 74 M 6 50 C 6 40.5, 11.8 36, 18.8 36 C 25.5 36, 29.5 41, 29.5 50 L 29.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "l": // 標準直豎 l（無底部襯線彎鉤）
+            w = 13;
+            g = `<path d="M 6.5 13 L 6.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "k":
+            w = 32;
+            g = `<path d="M 6 13 L 6 74 M 26 36 L 7 55 L 27 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+            break;
+
+          case "h":
+            w = 35;
+            g = `<path d="M 6 13 L 6 74 M 6 50 C 6 40.5, 11.8 36, 18.8 36 C 25.5 36, 29.5 41, 29.5 50 L 29.5 74" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "j":
+            w = 20;
+            g = `<path d="M 14 36 L 14 83 C 14 91.5, 9.8 96, 4.5 95" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>` +
+                `<circle cx="14" cy="21" r="4.6" fill="currentColor"/>`;
+            break;
+
+          case "q":
+            w = 36;
+            g = `<ellipse cx="17.8" cy="55" rx="12.7" ry="19" stroke="currentColor" stroke-width="${sw}" fill="none"/>` +
+                `<path d="M 30.5 36 L 30.5 96" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "x":
+            w = 31;
+            g = `<path d="M 5.5 36.5 L 25.5 73.5 M 25.5 36.5 L 5.5 73.5" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "z":
+            w = 31;
+            g = `<path d="M 5.5 36.5 L 25.5 36.5 L 5.5 73.5 L 25.5 73.5" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+            break;
+
+          case "c":
+            w = 32;
+            g = `<path d="M 27.5 43.5 C 25 38.5, 21.2 36, 16.8 36 C 9.8 36, 5 43.8, 5 55 C 5 66.2, 9.8 74, 16.8 74 C 21.2 74, 25 71.5, 27.5 66.5" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "s":
+            w = 30;
+            g = `<path d="M 24.5 42.5 C 22.5 38, 19 36, 14.8 36 C 9.2 36, 5.8 39.5, 5.8 44.8 C 5.8 50.2, 10 52.5, 15.5 54.8 C 21.2 57.2, 25.2 59.8, 25.2 65.2 C 25.2 70.8, 20.8 74, 14.8 74 C 9.8 74, 6.5 71.5, 5 67.5" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "r":
+            w = 28;
+            g = `<path d="M 6.5 36 L 6.5 74 M 6.5 50 C 6.5 41, 12 36, 19.5 36 C 21.5 36, 23 36.5, 24.5 37.2" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "y":
+            w = 35;
+            g = `<path d="M 5.5 36 L 17.5 72 M 29.5 36 L 14 91 C 12 96, 8.5 97, 5 96" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`;
+            break;
+
+          case "w":
+            w = 45;
+            g = `<path d="M 5 36 L 13 74 L 22.5 43 L 32 74 L 40 36" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+            break;
+        }
+
+        if (ch !== "_tone" && tone > 0) {
+          g += drawToneMark(tcx, tone, ch === "ü" ? -6 : 0);
+        }
+
+        shapes += `<g transform="translate(${cursorX}, 0)">${g}</g>`;
+        cursorX += w + (idx < tokens.length - 1 && tokens[idx + 1].ch !== " " ? gap : 0);
+      });
+
+      const totalW = Math.max(24, cursorX + 3);
+      const safeLabel = pinyinStr.replace(/"/g, "&quot;");
+      return `<svg class="hp-svg" viewBox="0 0 ${totalW} 102" role="img" aria-label="${safeLabel}">${shapes}</svg>`;
+    }
+
+    // 原圖 6 個兩字詞語
+    const originalWords = [
+      { id: 1, word: "手指", pinyin: "shǒu zhǐ", sandhiPinyin: "shóu zhǐ", isSandhi: true, tones: "三聲＋三聲" },
+      { id: 2, word: "減少", pinyin: "jiɑ̌n shɑ̌o", sandhiPinyin: "jiɑ́n shɑ̌o", isSandhi: true, tones: "三聲＋三聲" },
+      { id: 3, word: "車輛", pinyin: "chē liɑ̀nɡ", sandhiPinyin: "", isSandhi: false, tones: "一聲＋四聲" },
+      { id: 4, word: "洗澡", pinyin: "xǐ zɑ̌o", sandhiPinyin: "xí zɑ̌o", isSandhi: true, tones: "三聲＋三聲" },
+      { id: 5, word: "普通", pinyin: "pǔ tōnɡ", sandhiPinyin: "", isSandhi: false, tones: "三聲＋一聲" },
+      { id: 6, word: "輪船", pinyin: "lún chuɑ́n", sandhiPinyin: "", isSandhi: false, tones: "二聲＋二聲" }
+    ];
+
+    const singlePraises = [
+      "🌟 太棒了！你的眼力真好，一下子就找對了！",
+      "👏 真聰明！耳朵和眼睛都很靈敏，繼續加油！",
+      "✨ 答對啦！你對三聲連讀掌握得很清楚喔！",
+      "👍 做得好！離全部過關又邁進一大步啦！"
+    ];
+
+    const finalPraises = [
+      "你做得非常出色，把 3 個三聲連讀的詞語全部準確圈出來啦！<br>我們一起大聲讀一讀這三個詞語吧：",
+      "滿分過關！你真是普通話聲調小專家，表現一百分！<br>最後跟著老師一起朗讀一次吧："
+    ];
+
+    let displayWords = [...originalWords];
+    const foundIds = new Set();
+    let audioCtx = null;
+    let praiseTimer = null;
+
+    const stageRoot = document.getElementById("stageRoot");
+    const coverScreen = document.getElementById("coverScreen");
+    const stageEl = document.getElementById("bubbleStage");
+    const foundCountEl = document.getElementById("foundCount");
+    const feedbackBar = document.getElementById("feedbackBar");
+    const praiseToast = document.getElementById("praiseToast");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const victoryOverlay = document.getElementById("victoryOverlay");
+    const victoryPraiseText = document.getElementById("victoryPraiseText");
+    const summaryWordsEl = document.getElementById("summaryWords");
+
+    // 預設下方提示語（使用標準漢語拼音第三聲符號）
+    function setDefaultFeedback() {
+      feedbackBar.className = "feedback-bar";
+      feedbackBar.innerHTML =
+        `👆 點擊屬於「三聲連讀」（兩個字都是第三聲 ${hpSVG("ˇ")}＋${hpSVG("ˇ")}）的詞語泡泡把它圈起來！`;
+    }
+
+    // 初始化過關總結卡詞語（全數使用標準漢語拼音 SVG）
+    function initSummaryCards() {
+      summaryWordsEl.innerHTML = originalWords
+        .filter(w => w.isSandhi)
+        .map(w => `
+          <div class="summary-chip">
+            <div class="w">${w.word}</div>
+            <div class="p">讀作 ${hpSVG(w.sandhiPinyin)}</div>
+          </div>
+        `)
+        .join("");
+    }
+
+    // 音效合成（無須外部音檔）
+    function playSound(type) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        if (type === "start") {
+          [392, 523.25, 659.25].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.07);
+            gain.gain.setValueAtTime(0.16, now + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.07);
+            osc.stop(now + i * 0.07 + 0.23);
+          });
+        } else if (type === "correct") {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.2, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.26);
+          });
+        } else if (type === "wrong") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.1);
+            gain.gain.setValueAtTime(0.22, now + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.42);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.44);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // 普通話發音示範
+    function speakWord(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice =
+        voices.find(v => v.lang === "zh-CN") ||
+        voices.find(v => v.lang.startsWith("zh-CN")) ||
+        voices.find(v => v.lang === "zh-TW") ||
+        voices.find(v => v.lang.startsWith("zh"));
+      if (zhVoice) utter.voice = zhVoice;
+      utter.lang = "zh-CN";
+      utter.rate = 0.82;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // 答對時泡泡綻放星星粒子
+    function spawnStarBurst(targetEl, count = 10) {
+      const stageRect = stageRoot.getBoundingClientRect();
+      const rect = targetEl.getBoundingClientRect();
+      const centerX = rect.left - stageRect.left + rect.width / 2;
+      const centerY = rect.top - stageRect.top + rect.height / 2;
+      const icons = ["⭐", "✨", "🌟", "💫", "🫧"];
+
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.className = "burst-star";
+        star.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 65 + Math.random() * 55;
+        star.style.left = `${centerX}px`;
+        star.style.top = `${centerY}px`;
+        star.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        star.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        star.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 180)}deg`);
+        stageRoot.appendChild(star);
+        setTimeout(() => star.remove(), 950);
+      }
+    }
+
+    // 顯示每題鼓勵橫幅
+    function showPraiseBanner(message) {
+      clearTimeout(praiseTimer);
+      praiseToast.classList.remove("show");
+      void praiseToast.offsetWidth;
+      praiseToast.textContent = message;
+      praiseToast.classList.add("show");
+      praiseTimer = setTimeout(() => {
+        praiseToast.classList.remove("show");
+      }, 1900);
+    }
+
+    // 全部答對：彩帶雨動畫
+    function launchConfetti() {
+      confettiLayer.innerHTML = "";
+      const colors = ["#FF6B6B", "#FFD43B", "#51CF66", "#339AF0", "#CC5DE8", "#FF922B"];
+      for (let i = 0; i < 65; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = `${2.2 + Math.random() * 1.8}s`;
+        piece.style.animationDelay = `${Math.random() * 0.6}s`;
+        confettiLayer.appendChild(piece);
+      }
+      setTimeout(() => {
+        confettiLayer.innerHTML = "";
+      }, 4600);
+    }
+
+    function renderBubbles() {
+      stageEl.innerHTML = "";
+      displayWords.forEach(item => {
+        const wrap = document.createElement("div");
+        wrap.className = "bubble-item";
+
+        const bubble = document.createElement("div");
+        bubble.className = "word-bubble" + (foundIds.has(item.id) ? " correct revealed" : "");
+        bubble.setAttribute("role", "button");
+        bubble.setAttribute("tabindex", "0");
+
+        const noteHtml = item.isSandhi
+          ? `讀作 ${hpSVG(item.sandhiPinyin)}`
+          : item.tones;
+
+        bubble.innerHTML = `
+          <svg class="circle-svg" viewBox="0 0 260 260">
+            <circle cx="130" cy="130" r="120" />
+          </svg>
+          <div class="word-label">${item.word}</div>
+          <div class="pinyin-label">${hpSVG(item.pinyin)}</div>
+          <div class="note-badge">${noteHtml}</div>
+        `;
+
+        bubble.addEventListener("click", () => onBubbleClick(item, bubble));
+        bubble.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onBubbleClick(item, bubble);
+          }
+        });
+
+        const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
+        speakBtn.className = "speak-btn";
+        speakBtn.textContent = "🔊 讀音";
+        speakBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          speakWord(item.word);
+        });
+
+        wrap.appendChild(bubble);
+        wrap.appendChild(speakBtn);
+        stageEl.appendChild(wrap);
+      });
+    }
+
+    function onBubbleClick(item, bubbleEl) {
+      if (foundIds.has(item.id)) {
+        speakWord(item.word);
+        return;
+      }
+
+      bubbleEl.classList.add("revealed");
+
+      if (item.isSandhi) {
+        foundIds.add(item.id);
+        bubbleEl.classList.remove("cheer-pop");
+        void bubbleEl.offsetWidth;
+        bubbleEl.classList.add("correct", "cheer-pop");
+        foundCountEl.textContent = foundIds.size;
+
+        spawnStarBurst(bubbleEl, 10);
+        speakWord(item.word);
+
+        if (foundIds.size === 3) {
+          playSound("win");
+          showPraiseBanner("🏆 太棒啦！3 個三聲連讀全部找齊了！");
+          feedbackBar.className = "feedback-bar good";
+          feedbackBar.innerHTML =
+            `🎉 全部找對了！三聲連讀的詞語是：<strong>手指</strong>（${hpSVG("shóu zhǐ")}）、<strong>減少</strong>（${hpSVG("jiɑ́n shɑ̌o")}）、<strong>洗澡</strong>（${hpSVG("xí zɑ̌o")}）！`;
+
+          launchConfetti();
+          victoryPraiseText.innerHTML = finalPraises[Math.floor(Math.random() * finalPraises.length)];
+          setTimeout(() => {
+            victoryOverlay.classList.add("visible");
+          }, 750);
+        } else {
+          playSound("correct");
+          const msg = singlePraises[(foundIds.size - 1 + Math.floor(Math.random() * 2)) % singlePraises.length];
+          showPraiseBanner(`${msg}（已找對 ${foundIds.size}/3）`);
+          feedbackBar.className = "feedback-bar good";
+          feedbackBar.innerHTML =
+            `⭕ 答對了！「<strong>${item.word}</strong>」（${hpSVG(item.pinyin)}）是三聲連讀，第一個字變調讀作 ${hpSVG(item.sandhiPinyin)}！還有 ${3 - foundIds.size} 個喔！`;
+        }
+      } else {
+        bubbleEl.classList.remove("shake");
+        void bubbleEl.offsetWidth;
+        bubbleEl.classList.add("shake", "wrong");
+        playSound("wrong");
+        feedbackBar.className = "feedback-bar oops";
+        feedbackBar.innerHTML =
+          `💭 別灰心，再試一試！「<strong>${item.word}</strong>」是 ${hpSVG(item.pinyin)}（${item.tones}），不是兩個第三聲連在一起喔！`;
+      }
+    }
+
+    function resetExercise(shuffleOrder = false) {
+      foundIds.clear();
+      foundCountEl.textContent = "0";
+      victoryOverlay.classList.remove("visible");
+      confettiLayer.innerHTML = "";
+
+      if (shuffleOrder) {
+        for (let i = displayWords.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [displayWords[i], displayWords[j]] = [displayWords[j], displayWords[i]];
+        }
+      } else {
+        displayWords = [...originalWords];
+      }
+      setDefaultFeedback();
+      renderBubbles();
+    }
+
+    // 封面與控制列按鈕
+    document.getElementById("btnStartGame").addEventListener("click", () => {
+      playSound("start");
+      coverScreen.classList.add("hidden");
+    });
+
+    document.getElementById("btnCover").addEventListener("click", () => {
+      victoryOverlay.classList.remove("visible");
+      coverScreen.classList.remove("hidden");
+    });
+
+    document.getElementById("btnPinyin").addEventListener("click", function () {
+      document.body.classList.toggle("show-pinyin");
+      this.classList.toggle("active");
+    });
+
+    document.getElementById("btnShuffle").addEventListener("click", () => {
+      resetExercise(true);
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      resetExercise(false);
+    });
+
+    document.getElementById("btnReviewBoard").addEventListener("click", () => {
+      victoryOverlay.classList.remove("visible");
+    });
+
+    document.getElementById("btnPlayAgain").addEventListener("click", () => {
+      resetExercise(true);
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    initSummaryCards();
+    setDefaultFeedback();
+    renderBubbles();
+  </script>
+</body>
+</html>
+```
